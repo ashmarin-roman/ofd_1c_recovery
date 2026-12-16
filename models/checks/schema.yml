@@ -3,18 +3,18 @@ version: 2
 models:
   - name: checks_sellers_name_duplicates
     description: |
-      Проверка дублей по ФИО в справочнике продавцов после применения исключений.
+      Проверка дублей по наименованию учётной записи после применения исключений.
       Источник: stg.stg_ref_sellers_clean.
-      Показывает ФИО (seller_name), у которых после anti-join на seed tab_sellers_exclude
+      Показывает наименования учётных записей (seller_account_name), у которых после anti-join на seed tab_sellers_exclude
       всё ещё осталось больше одного UID.
       Используется для ручной проверки и пополнения seed-исключений.
     columns:
-      - name: seller_name
-        description: "ФИО пользователя / продавца"
-      - name: seller_uid
-        description: "UID учётной записи пользователя"
+      - name: seller_account_name
+        description: "Наименование учётной записи"
+      - name: seller_account_uid
+        description: "UID учётной записи"
       - name: uid_count
-        description: "Количество UID у данного ФИО"
+        description: "Количество UID у данного наименования учётной записи"
 
   - name: checks_product_key_duplicates
     description: |

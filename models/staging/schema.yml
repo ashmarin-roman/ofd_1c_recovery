@@ -313,22 +313,30 @@ models:
       Без дедупликации. Содержит все оставшиеся записи после применения исключений.
       Используется как источник для stg_ref_sellers и checks_sellers_name_duplicates.
     columns:
-      - name: seller_name
-        description: "ФИО пользователя / продавца (может повторяться)"
-      - name: seller_uid
+      - name: seller_account_name
+        description: "Наименование учётной записи (может повторяться до дедупликации)"
+      - name: seller_account_uid
         description: "UID учётной записи (CatalogRef.Пользователи) после исключений"
+      - name: seller_person_name
+        description: "ФИО физического лица (дополнительная информация)"
+      - name: seller_person_uid
+        description: "UID физического лица (дополнительная информация)"
 
   - name: stg_ref_sellers
     description: |
       Финальный staging справочника пользователей/продавцов.
       Источник: stg_ref_sellers_clean.
-      Уникальность по seller_name (один UID на ФИО через distinct on).
+      Уникальность по seller_account_name (один UID на наименование учётной записи через distinct on).
       Все потребители (генерация XML и др.) должны брать продавцов из этой модели.
     columns:
-      - name: seller_name
-        description: "ФИО пользователя / продавца (уникально)"
-      - name: seller_uid
-        description: "UID учётной записи пользователя (один на ФИО)"
+      - name: seller_account_name
+        description: "Наименование учётной записи (уникально)"
+      - name: seller_account_uid
+        description: "UID учётной записи пользователя (один на наименование)"
+      - name: seller_person_name
+        description: "ФИО физического лица (дополнительная информация)"
+      - name: seller_person_uid
+        description: "UID физического лица (дополнительная информация)"
 
   - name: stg_ref_nomenclature
     description: |
