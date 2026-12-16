@@ -1,0 +1,59 @@
+seeds:
+  - name: tab_inn
+    description: "Справочник ИНН организаций (из локальной таблицы ТабИНН)"
+    columns:
+      - name: inn
+        description: "ИНН"
+      - name: organization_ofd
+        description: "Организация в ОФД"
+  - name: tab_doc_types_keep
+    description: "Типы документов продаж, которые оставляем (из ТабТипыДокОставить / Таблица7)"
+    columns:
+      - name: doc_type_sale
+        description: "Документы продажи"
+  - name: tab_ofd_docs_keep
+    description: "Типы документов ОФД, которые оставляем (из ТабДокОФДОставить / Таблица8)"
+    columns:
+      - name: doc_type_ofd
+        description: "Документы ОФД"
+  - name: tab_exclude_matches
+    description: "Ложные соответствия ОФД-DWH, которые исключаем из сопоставления (из ТабИсключитьСоответствия / Таблица9)"
+    columns:
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: fpd_1077
+        description: "ФПД (1077)"
+      - name: category_for_dwh
+        description: "КатегорияДляDWH"
+      - name: doc_number
+        description: "Документы продажи.doc_number"
+  - name: tab_user_replace
+    description: "Замена пользователей/кассиров (из ТабЗаменаПользователей)"
+    columns:
+      - name: seller_key
+        description: "Ключ продавца (seller_key)"
+      - name: user_1c_name
+        description: "Имя пользователя в 1С"
+      - name: user_1c_uid
+        description: "UID пользователя в 1С"
+      - name: division_name
+        description: "Подразделение"
+  - name: tab_kkt_time_offset
+    description: "Медианное отклонение времени (минуты) документов 1С от ОФД по ККТ за сентябрь–октябрь 2026 (из ТабОтклонениеВремениККТ / Таблица5)"
+    columns:
+      - name: kkt_reg_number
+        description: "Регистрационный номер ККТ"
+      - name: median_offset_min
+        description: "Медиана отклонения в минутах"
+
+  - name: tab_sellers_exclude
+    description: |
+      Список исключений UID продавцов/пользователей.
+      Используется в stg_ref_sellers для удаления конфликтных учётных записей
+      (когда у одного ФИО несколько UID).
+      Источник: ручное ведение (на основе checks_sellers_name_duplicates).
+    columns:
+      - name: seller_uid
+        description: "UID учётной записи, которую нужно исключить"
+      - name: seller_name
+        description: "ФИО (для удобства, не используется в логике фильтрации)"

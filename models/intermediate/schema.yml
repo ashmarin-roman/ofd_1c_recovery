@@ -1,0 +1,170 @@
+version: 2
+
+models:
+  - name: int_doc_number_check__doc_types
+    description: |
+      Сверка номеров документов и сумм между ОФД и 1С.
+      Соответствует запросу «Сверка_номеров_документов» из файла «3. Сопоставление типов документов ОФД и 1С».
+      Особенность: документ «Внесение денежных средств в кассу ККМ 00-00000007 от 07.09.2026» 
+      не имеет ФПД, поэтому сумма из 1С не подтягивается (NULL = NULL не совпадает при джойне). 
+      Документ не восстанавливается, расхождение не критично.
+    columns:
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: shift_number_1038
+        description: "Номер смены (1038)"
+      - name: fd_number_1040
+        description: "Номер ФД (1040)"
+      - name: fpd_1077
+        description: "ФПД (1077)"
+      - name: ofd_sum
+        description: "Сумма из ОФД (абсолютное значение)"
+      - name: c1_sum
+        description: "Сумма из 1С"
+      - name: sum_match
+        description: "Совпадение сумм (1 = да, 0 = нет, 'нет суммы' = сумма ОФД = 0)"
+  - name: int_ofd_with_1c_1_base__doc_types
+    description: |
+      Базовый слой для «из_ОФД_с_документами».
+      Join к данным 1С по 4 ключам, расчёт ТипРасчета по суммам оплаты,
+      подтягивание медианного сдвига времени по ККТ и расчёт скорректированной даты.
+      Соответствует первым шагам запроса «из_ОФД_с_документами» из файла «3. Сопоставление типов документов ОФД и 1С».
+    columns:
+      - name: tip_rascheta
+        description: "Тип расчёта по приоритету сумм (Полный расчет / Предоплата 100% / ...)"
+      - name: datetime_corrected
+        description: "Дата/время чека + медианное отклонение ККТ"
+      - name: median_offset_min
+        description: "Медианное отклонение времени по ККТ (минуты)"
+  - name: int_ofd_with_1c_2_category__doc_types
+    description: |
+      Категоризация для «из_ОФД_с_документами».
+      На основе базового слоя рассчитывает Категория1С, ГруппаСопоставления,
+      флаги движения денег/товаров, КатегорияДляDWH и признак совпадения типа документа.
+      Соответствует шагам категоризации запроса «из_ОФД_с_документами» из файла «3. Сопоставление типов документов ОФД и 1С».
+    columns:
+      - name: kategoriya_1c
+        description: "Категория документа 1С по логике PowerQuery"
+      - name: gruppa_sopostavleniya
+        description: "Группа сопоставления (Деньги приход / Деньги расход / Товары / ...)"
+      - name: v_dvizhenii_deneg
+        description: "Флаг: участвует в движении денег"
+      - name: v_dvizhenii_tovarov
+        description: "Флаг: участвует в движении товаров"
+      - name: kategoriya_dlya_dwh
+        description: "Категория для сопоставления с DWH (с учётом возвратов)"
+      - name: sovpadenie_tipa_dokumenta
+        description: "Совпадение типа документа (совпало / ошибка / без проверки)"
+  - name: int_ofd_checks_agg__check_positions
+    description: |
+      Агрегированные чеки из позиций ОФД.
+      Группировка по ключам чека, сумма стоимости позиций, проверка совпадения с суммой чека.
+      Соответствует запросу «Отчет по чекам-изм» из файла «1б. Отчет по чекам с позициями».
+    columns:
+      - name: item_cost_sum
+        description: "Сумма стоимости позиций по чеку"
+      - name: check_sum
+        description: "Сумма чека (наличные + безналичные)"
+      - name: sum_match
+        description: "Совпадение сумм (1 = да, 0 = нет)"
+  - name: int_sales__sales
+    description: |
+      Продажи с подтянутыми сотрудниками и номенклатурой.
+      Корректировка type_doc_sale по признаку возврата.
+      Соответствует запросу «Продажи» из файла «Продажи утерянного периода».
+    columns:
+      - name: type_doc_sale_corrected
+        description: |
+          Тип документа с учётом признака возврата/отмены.
+          Логика: «Возврат» → ВозвратТоваровОтКлиента,
+          «Отмена продажи» → ЧекККМВозврат,
+          «чек ККМ» → ЧекККМ, «заказ» → РеализацияТоваровУслуг.
+          Используется в последующих моделях вместо исходного type_doc_sale.
+  - name: int_sales_docs__sales
+    description: |
+      Документы продаж: группировка по документу, извлечение номера, join к matched_docs.
+      Соответствует запросу «Документы_продажи» из файла «Продажи утерянного периода».
+    columns:
+      - name: doc_number
+        description: "Номер документа (извлечён из doc_name)"
+      - name: full_match
+        description: "Полное совпадение с ОФД (из matched_docs, 0 если нет)"
+  - name: int_ofd_with_matched__ofd_cat
+    description: |
+      Чеки ОФД с категоризацией и сопоставлением документов.
+      Join int_ofd_with_1c_2_category__doc_types к matched_docs по ККТ + ФПД.
+      kategoriya_dlya_dwh подменяется значением из matched_docs (если есть),
+      оригинальная категория ОФД доступна через kategoriya_1c / sovpadenie_tipa_dokumenta.
+      Соответствует запросу «из_ОФД_с_документами» из файла «1б. Категоризация несопоставленных документов ОФД».
+    columns:
+      - name: kategoriya_dlya_dwh
+        description: "Итоговая категория (coalesce из matched_docs или исходной категоризации ОФД)"
+      - name: category_for_dwh
+        description: "Категория для DWH (из matched_docs)"
+      - name: doc_number_sales
+        description: "Номер документа продажи (из matched_docs)"
+      - name: full_match
+        description: "Полное совпадение (из matched_docs)"
+  - name: int_ofd_items_unmatched_but_doc_matched
+    description: |
+      Позиции ОФД без заполненного product_key_from_dwh,
+      принадлежащие документам с полным сопоставлением (full_match = 1).
+      Используется как вход для поиска недостающих соответствий номенклатуры
+      внутри уже сопоставленных документов.
+    columns:
+      - name: kkt_reg_number_1037
+        description: Регистрационный номер ККТ (1037)
+      - name: fpd_1077
+        description: Фискальный признак документа (1077)
+      - name: item_name_1030
+        description: Наименование предмета расчёта из ОФД (1030)
+      - name: item_quantity_1023
+        description: Количество предмета расчёта (1023)
+      - name: item_cost_1043
+        description: Стоимость предмета расчёта (1043)
+      - name: summ_sale_item
+        description: Сумма по позиции (алиас item_cost_1043)
+      - name: product_key_from_dwh
+        description: Код номенклатуры DWH (пустой в этой выборке)
+      - name: full_match
+        description: Признак полного совпадения документа (всегда 1)
+      - name: doc_number_sales
+        description: Номер документа продажи из DWH
+      - name: datetime_1012
+        description: Дата и время документа ОФД
+      - name: category_for_dwh
+        description: Категория документа для DWH
+  - name: int_partner_buyer_contact_docs
+    description: |
+      Детализация до документа: связка partner_key (DWH) и buyer_contact_1008 (ОФД)
+      по полностью сопоставленным документам. Используется для проверки,
+      в каких именно документах встречается конкретная пара.
+    columns:
+      - name: kkt_reg_number_1037
+        description: Регистрационный номер ККТ
+      - name: fpd_1077
+        description: Фискальный признак документа
+      - name: doc_number
+        description: Номер документа продажи
+      - name: category_for_dwh
+        description: Категория документа для DWH
+      - name: partner_key
+        description: Код партнёра из DWH
+      - name: buyer_contact_1008
+        description: Контакт покупателя из ОФД (телефон/email)
+      - name: doc_name
+        description: Наименование документа продажи
+      - name: ofd_datetime
+        description: Дата и время документа ОФД
+
+  - name: int_partner_buyer_contact_pairs
+    description: |
+      Уникальные пары partner_key + buyer_contact_1008 с количеством документов.
+      Используется для анализа пересечений и конфликтов связок клиент–телефон.
+    columns:
+      - name: partner_key
+        description: Код партнёра из DWH
+      - name: buyer_contact_1008
+        description: Контакт покупателя из ОФД
+      - name: docs_count
+        description: Количество документов, в которых встретилась эта пара

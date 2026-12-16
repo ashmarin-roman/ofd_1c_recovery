@@ -1,0 +1,343 @@
+version: 2
+
+models:
+  - name: stg_ofd_checks__doc_types
+    description: |
+      Очищенный набор из_ОФД для файла «3. Сопоставление типов документов ОФД и 1С».
+      Убраны служебные колонки, очищен признак расчёта.
+    config:
+      schema: stg
+      alias: stg_ofd_checks__doc_types
+    columns:
+      - name: inn
+        description: "ИНН"
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: shift_number_1038
+        description: "Номер смены (1038)"
+      - name: cashier_1021
+        description: "Кассир (1021)"
+      - name: cashier_inn_1203
+        description: "ИНН кассира (1203)"
+      - name: check_number_in_shift_1042
+        description: "Номер чека за смену (1042)"
+      - name: fd_number_1040
+        description: "Номер ФД (1040)"
+      - name: fpd_1077
+        description: "ФПД (1077)"
+      - name: datetime_1012
+        description: "Дата, время (1012)"
+      - name: doc_type_payment_sign_1054
+        description: "Тип документа. Признак расчета (1054) — очищенный"
+      - name: tax_system_1055
+        description: "Применяемая система налогообложения (1055)"
+      - name: corrected_calc_date_1178
+        description: "Дата совершения корректируемого расчета (1178)"
+      - name: sum_without_vat_1105
+        description: "Сумма расчета по чеку без НДС (1105)"
+      - name: vat_10_1103
+        description: "Сумма НДС чека по ставке 10% (1103)"
+      - name: vat_20_1102
+        description: "Сумма НДС чека по ставке 20% (1102)"
+      - name: vat_5
+        description: "Сумма НДС чека по ставке 5%"
+      - name: vat_5_105
+        description: "Сумма НДС чека по расч. ставке 5/105"
+      - name: vat_22
+        description: "Сумма НДС чека по ставке 22%"
+      - name: vat_22_122
+        description: "Сумма НДС чека по расч. ставке 22/122"
+      - name: total_sum_1020
+        description: "Сумма расчета, указанного в чеке (БСО) (1020)"
+      - name: cash_sum_1031
+        description: "Сумма по чеку (БСО) наличными (1031)"
+      - name: cashless_sum_1081
+        description: "Сумма по чеку (БСО) безналичными (1081)"
+      - name: prepayment_sum_1215
+        description: "Сумма по чеку (БСО) предоплатой (1215)"
+      - name: postpayment_sum_1216
+        description: "Сумма по чеку (БСО) постоплатой (в кредит) (1216)"
+      - name: prepayment_100
+        description: "Предоплата 100%"
+      - name: partial_prepayment
+        description: "Частичная предоплата"
+      - name: advance
+        description: "Аванс"
+      - name: full_payment
+        description: "Полный расчет"
+      - name: partial_payment_and_credit
+        description: "Частичный расчет и кредит"
+      - name: transfer_on_credit
+        description: "Передача в кредит"
+      - name: credit_payment
+        description: "Оплата кредита"
+      - name: buyer_contact_1008
+        description: "Телефон или электронный адрес покупателя (1008)"
+  - name: stg_fisc_ops_1c__source
+    description: |
+      Очищенный набор фискальных операций из 1С.
+      Источник: raw.cl_bronze_test_ext_rs_01_FiskalnyeOperatsii.
+      Фильтр по периоду (сентябрь–октябрь 2026), удалены служебные колонки.
+      Соответствует запросу из файла «2. Фискальные операции из 1С».
+    columns:
+      - name: DokumentOsnovanie
+        description: "Документ-основание"
+      - name: Data
+        description: "Дата"
+      - name: Organizatsiya
+        description: "Организация"
+      - name: TorgovyyObekt
+        description: "Торговый объект"
+      - name: TipDokumenta
+        description: "Тип документа"
+      - name: TipRascheta
+        description: "Тип расчёта"
+      - name: NomerCHekaKKM
+        description: "Номер чека ККМ"
+      - name: NomerSmenyKKM
+        description: "Номер смены ККМ"
+      - name: FiskalnyyPriznak
+        description: "Фискальный признак"
+      - name: Summa
+        description: "Сумма"
+      - name: OplataNalichnye
+        description: "Оплата наличными"
+      - name: OplataElektronno
+        description: "Оплата электронно"
+      - name: OplataPostoplata
+        description: "Оплата постоплатой"
+      - name: OplataPredoplata
+        description: "Оплата предоплатой"
+      - name: OplataVstrechnoePredostavlenie
+        description: "Оплата встречным предоставлением"
+      - name: AdresSaytaProverki
+        description: "Адрес сайта проверки"
+      - name: ZavodskoyNomerFN
+        description: "Заводской номер ФН"
+      - name: RegistratsionnyyNomerKKT
+        description: "Регистрационный номер ККТ"
+      - name: DopolnitelnyyRekvizit
+        description: "Дополнительный реквизит"
+      - name: KorrektiruemyyDokument
+        description: "Корректируемый документ"
+      - name: SubektPersonalnykhDannykh
+        description: "Субъект персональных данных"
+      - name: EdinyyCHek
+        description: "Единый чек"
+      - name: IdentifikatorOplatyPlatezhnoySistemy
+        description: "Идентификатор оплаты платёжной системы"
+      - name: TipPlatezhnoySistemy
+        description: "Тип платёжной системы"
+      - name: DokumentOsnovanieTip
+        description: "Тип документа-основания"
+      - name: doc_number
+        description: "Номер документа"
+  - name: stg_fisc_ops_1c__doc_types
+    description: |
+      Преобразованный набор в_1С для файла «3. Сопоставление типов документов ОФД и 1С».
+      Убраны лишние колонки, «Документ.» удалено из типа, колонки переименованы под ключи ОФД.
+    columns:
+      - name: data
+        description: "Дата"
+      - name: organizatsiya
+        description: "Организация"
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: dokument_osnovanie_tip
+        description: "Тип документа-основания (без «Документ.»)"
+      - name: dokument_osnovanie
+        description: "Документ-основание"
+      - name: tip_rascheta
+        description: "Тип расчёта"
+      - name: shift_number_1038
+        description: "Номер смены (1038)"
+      - name: fd_number_1040
+        description: "Номер ФД (1040)"
+      - name: fpd_1077
+        description: "ФПД (1077)"
+      - name: summa
+        description: "Сумма"
+      - name: doc_number
+        description: "Номер документа"
+
+  - name: stg_matched_nomenclature_by_name__check_positions
+    description: |
+      Сопоставление наименований номенклатуры ОФД и DWH только по наименованию (match_by_document = false или NULL). 
+      Используется как fallback после сопоставления по документу.
+      Источник: raw.matched_nomenclature.
+      Убраны дубли, оставлены поля для подмены наименования.
+      -Соответствует запросу «Сопоставление номенклатур» из файла «1б. Отчет по чекам с позициями».
+    columns:
+      - name: product_key
+        description: "Код номенклатуры в DWH"
+      - name: article
+        description: "Артикул"
+      - name: name_dwh
+        description: "Наименование в DWH"
+      - name: name_ofd
+        description: "Наименование в ОФД (ключ сопоставления)"
+  - name: stg_matched_nomenclature_by_document__check_positions
+    description: |
+      Сопоставление номенклатур по документу (ККТ + ФПД).
+      Применяется только к строкам с match_by_document = true.
+      Источник: raw.matched_nomenclature.
+      Убраны дубли, оставлены поля для подмены наименования.
+    columns:
+      - name: product_key
+        description: "Код номенклатуры в DWH"
+      - name: article
+        description: "Артикул"
+      - name: name_dwh
+        description: "Наименование в DWH"
+      - name: name_ofd
+        description: "Наименование в ОФД"
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: fpd_1077
+        description: "ФПД (1077)"
+  - name: stg_ofd_check_positions__check_positions_base
+    description: |
+      Базовая модель позиций чеков ОФД с подменой наименования.
+      Приоритет: 1) по документу (ККТ+ФПД), 2) по наименованию.
+      Содержит исходное item_name_1030 и скорректированное item_name_1030_corrected.
+      Источник: raw.ofd_check_positions + stg_matched_nomenclature_*.
+    columns:
+      - name: item_name_1030_corrected
+        description: "Скорректированное наименование (name_dwh или исходное)"
+      - name: product_key_from_dwh
+        description: "Код номенклатуры из сопоставления (если найдено)"
+  - name: stg_ofd_check_positions__check_positions
+    description: |
+      Финальная модель позиций чеков ОФД.
+      item_name_1030 заменён на скорректированное значение (из item_name_1030_corrected).
+      Позиции чеков ОФД с подменой наименования из сопоставления номенклатур.
+      Приоритет: сначала по документу (ККТ+ФПД), затем по наименованию.
+      Источник: raw.ofd_check_positions + stg_matched_nomenclature__check_positions.
+      Если есть сопоставление — берётся наименование из DWH, иначе остаётся исходное.
+      Соответствует запросу «Отчет по чекам с позициями» из файла «1б. Отчет по чекам с позициями».
+    columns:
+      - name: item_name_1030
+        description: "Наименование предмета расчёта (скорректированное, если есть сопоставление)"
+      - name: product_key_from_dwh
+        description: "Код номенклатуры из сопоставления (если найдено)"
+  - name: stg_temp_sales__sales
+    description: |
+      Базовый слой продаж из CLHOUSE_CLOUD.etl_04_sales.
+      Сдвиг даты на -3 часа, фильтр сентября–октября 2026, удаление служебных столбцов,
+      деление product_count и summ_sale_kop на 100.
+      Соответствует началу запроса «Продажи» из файла «Продажи утерянного периода».
+    columns:
+      - name: date
+        description: "Дата (сдвинутая на -3 часа)"
+      - name: product_count
+        description: "Количество (делено на 100)"
+      - name: summ_sale
+        description: "Сумма продажи (делена на 100)"
+  - name: stg_nomenclature__sales
+    description: |
+      Номенклатура для файла «Продажи утерянного периода».
+      Union старой номенклатуры (CLHOUSE_CLOUD_OLD) и текущей (PGSQL),
+      distinct по product_key.
+      Соответствует запросу «Номенклатура».
+    columns:
+      - name: product_key
+        description: "Код номенклатуры"
+      - name: product_article
+        description: "Артикул"
+      - name: product_name
+        description: "Наименование"
+      - name: analysis_group
+        description: "Группа анализа"
+      - name: product_uid_old_dwh
+        description: "UID номенклатуры из старых источников DWH (cl_old_bronze / pg_temp). Используется как fallback."
+  - name: stg_sellers__sales
+    description: |
+      Сотрудники для файла «Продажи утерянного периода».
+      Distinct из old_sales + подмена имени и подразделения из tab_user_replace.
+      Соответствует запросу «Таблица сотрудников-refact».
+    columns:
+      - name: seller_key
+        description: "Ключ сотрудника"
+      - name: seller_name
+        description: "Имя (с подменой, если есть)"
+      - name: division_name
+        description: "Подразделение (с подменой, если есть)"
+      - name: seller_motivation
+        description: "Мотивация"
+  - name: stg_matched_docs
+    description: |
+      Очищенные сопоставленные документы ОФД↔DWH.
+      Полная копия raw.matched_docs_raw.
+      Проверка уникальности по fpd_1077 и doc_number перенесена в Excel и dbt-тесты.
+      ---При наличии дублей модель падает с ошибкой.
+    # tests:
+    # - dbt_utils.unique_combination_of_columns:
+        # combination_of_columns:
+        #   - fpd_1077
+        #   - doc_number
+    columns:
+      - name: source_name
+        description: "Имя исходного файла сопоставления"
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: fpd_1077
+        description: "Фискальный признак документа (1077)"
+        tests:
+          - unique
+      - name: category_for_dwh
+        description: "Категория документа для DWH"
+      - name: doc_number
+        description: "Номер документа в DWH / 1С"
+        tests:
+          - unique
+      - name: full_match
+        description: "Признак полного совпадения (1/0)"
+
+  - name: stg_ref_vat_rates
+    description: |
+      Staging справочника ставок НДС.
+      Источник: raw.ref_vat_rates.
+      Уникальность по vat_uid (и vat_name).
+      Используется для маппинга текстовой ставки / процента в UID при генерации XML.
+    columns:
+      - name: vat_name
+        description: "Наименование ставки НДС (уникально)"
+      - name: vat_percent
+        description: "Процент ставки (текст). Может быть NULL"
+      - name: vat_uid
+        description: "UID элемента справочника СтавкиНДС (уникальный ключ)"
+  - name: stg_ref_sellers_clean
+    description: |
+      Промежуточный staging справочника пользователей/продавцов.
+      Источник: raw.ref_sellers + anti-join на seeds.tab_sellers_exclude по seller_uid.
+      Без дедупликации. Содержит все оставшиеся записи после применения исключений.
+      Используется как источник для stg_ref_sellers и checks_sellers_name_duplicates.
+    columns:
+      - name: seller_name
+        description: "ФИО пользователя / продавца (может повторяться)"
+      - name: seller_uid
+        description: "UID учётной записи (CatalogRef.Пользователи) после исключений"
+
+  - name: stg_ref_sellers
+    description: |
+      Финальный staging справочника пользователей/продавцов.
+      Источник: stg_ref_sellers_clean.
+      Уникальность по seller_name (один UID на ФИО через distinct on).
+      Все потребители (генерация XML и др.) должны брать продавцов из этой модели.
+    columns:
+      - name: seller_name
+        description: "ФИО пользователя / продавца (уникально)"
+      - name: seller_uid
+        description: "UID учётной записи пользователя (один на ФИО)"
+
+  - name: stg_ref_nomenclature
+    description: |
+      Staging справочника номенклатуры.
+      Источник: raw.ref_nomenclature.
+      Уникальность по product_key (один UID на код).
+      Используется для маппинга кода номенклатуры в UID при обогащении marts и генерации XML.
+    columns:
+      - name: product_key
+        description: "Код номенклатуры (product_key / Code), уникальный"
+      - name: product_uid
+        description: "UID элемента справочника Номенклатура (CatalogRef.Номенклатура)"

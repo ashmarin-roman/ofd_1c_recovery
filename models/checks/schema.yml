@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: checks_sellers_name_duplicates
+    description: |
+      Проверка дублей по ФИО в справочнике продавцов после применения исключений.
+      Источник: stg.stg_ref_sellers_clean.
+      Показывает ФИО (seller_name), у которых после anti-join на seed tab_sellers_exclude
+      всё ещё осталось больше одного UID.
+      Используется для ручной проверки и пополнения seed-исключений.
+    columns:
+      - name: seller_name
+        description: "ФИО пользователя / продавца"
+      - name: seller_uid
+        description: "UID учётной записи пользователя"
+      - name: uid_count
+        description: "Количество UID у данного ФИО"
+
+  - name: checks_product_key_duplicates
+    description: |
+      Проверка дублей по коду номенклатуры в справочнике raw.ref_nomenclature.
+      Показывает коды (product_key), у которых больше одного UID.
+      Используется для выявления конфликтных записей перед сопоставлением с UID
+      и последующей отработки через seed-исключения (по аналогии с продавцами).
+    columns:
+      - name: product_key
+        description: "Код номенклатуры (product_key / Code)"
+      - name: product_uid
+        description: "UID элемента справочника Номенклатура"
+      - name: uid_count
+        description: "Количество UID у данного кода"

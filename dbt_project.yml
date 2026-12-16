@@ -1,0 +1,81 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'ofd_1c_recovery'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'ofd_1c_recovery'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+models:
+  ofd_1c_recovery:
+    +persist_docs:  # Добавление описаний к таблицам и колонкам в DWH
+      relation: true
+      columns: false
+    raw:
+      +schema: raw
+      +materialized: table
+      # +enabled: false          # по умолчанию выключены
+    staging:
+      +schema: stg
+      +materialized: view
+    intermediate:
+      +schema: int
+      +materialized: table
+    marts:
+      +schema: mart
+      +materialized: table
+
+seeds:
+  ofd_1c_recovery:
+    +schema: raw
+    +delimiter: ";"
+    +quote_columns: true
+    tab_inn:
+      +column_types:
+        inn: varchar
+        organization_ofd: varchar
+    tab_doc_types_keep:
+      +column_types:
+        doc_type_sale: varchar
+    tab_ofd_docs_keep:
+      +column_types:
+        doc_type_ofd: varchar
+    tab_exclude_matches:
+      +column_types:
+        kkt_reg_number_1037: varchar
+        fpd_1077: bigint
+        category_for_dwh: varchar
+        doc_number: varchar
+    tab_user_replace:
+      +column_types:
+        seller_key: varchar
+        user_1c_name: varchar
+        user_1c_uid: varchar
+        division_name: varchar
+    tab_kkt_time_offset:
+      +column_types:
+        kkt_reg_number: varchar
+        median_offset_min: integer

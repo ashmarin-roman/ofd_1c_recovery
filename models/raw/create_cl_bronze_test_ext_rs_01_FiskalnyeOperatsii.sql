@@ -1,0 +1,43 @@
+{{ config(
+    materialized='table',
+    schema='raw',
+    alias='cl_bronze_test_ext_rs_01_FiskalnyeOperatsii',
+    tags=['ddl'],
+    enabled=false
+) }}
+
+select
+    cast(null as varchar)          as "DokumentOsnovanie",
+    cast(null as varchar)          as "IdentifikatorZapisi",
+    cast(null as timestamp)        as "Data",
+    cast(null as varchar)          as "Organizatsiya",
+    cast(null as varchar)          as "TorgovyyObekt",
+    cast(null as varchar)          as "TipDokumenta",
+    cast(null as varchar)          as "TipRascheta",
+    cast(null as integer)          as "NomerCHekaKKM",
+    cast(null as integer)          as "NomerSmenyKKM",
+    cast(null as bigint)          as "FiskalnyyPriznak",
+    cast(null as numeric(15,2))    as "Summa",
+    cast(null as numeric(15,2))    as "OplataNalichnye",
+    cast(null as numeric(15,2))    as "OplataElektronno",
+    cast(null as numeric(15,2))    as "OplataPostoplata",
+    cast(null as numeric(15,2))    as "OplataPredoplata",
+    cast(null as numeric(15,2))    as "OplataVstrechnoePredostavlenie",
+    cast(null as varchar)          as "AdresSaytaProverki",
+    cast(null as varchar)          as "ZavodskoyNomerFN",
+    cast(null as varchar)          as "RegistratsionnyyNomerKKT",
+    cast(null as varchar)          as "DopolnitelnyyRekvizit",
+    cast(null as varchar)          as "KorrektiruemyyDokument",
+    cast(null as varchar)          as "DannyeXML",
+    cast(null as varchar)          as "SubektPersonalnykhDannykh",
+    cast(null as boolean)          as "EdinyyCHek",
+    cast(null as varchar)          as "IdentifikatorOplatyPlatezhnoySistemy",
+    cast(null as varchar)          as "TipPlatezhnoySistemy",
+    cast(null as date)             as parts,
+    cast(null as timestamp)        as exported_at,
+    cast(null as varchar)          as "NavigatsionnayaSsylka",
+    cast(null as varchar)          as project_id,
+    cast(null as varchar)          as db_name,
+    cast(null as varchar)          as "DokumentOsnovanieTip",
+    cast(null as varchar)          as doc_number
+where 1 = 0

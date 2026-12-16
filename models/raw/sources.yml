@@ -1,0 +1,563 @@
+sources:
+  - name: raw
+    schema: raw
+    description: "Сырые данные, загружаемые Airflow из облачных источников"
+    tables:
+      - name: cl_etl_04_sales
+        description: |
+          Продажи из CLHOUSE_CLOUD (automax24_db.etl_04_sales).
+          Загрузка: 1.1 Загрузка-cl-automax24_db-etl_04_sales-v6_2026_12_01.ipynb (35 683 строк).
+      
+      - name: cl_old_etl_04_sales
+        description: |
+          Продажи из старого ClickHouse (CLHOUSE_CLOUD_OLD.etl_04_sales) (исторические данные).
+          Загрузка: 1.5 Загрузка-cl-old-etl_04_sales-v6_2026_12_01.ipynb (26 087 строк).
+      - name: cl_bronze_ext_dim_05_user_1c
+        description: |
+          Пользователи 1С CLHOUSE_CLOUD.(bronze.ext_dim_05_user_1c).
+          Загрузка: 1.3 Загрузка-cl-bronze-ext_dim_05_user_1c-v6_2026_12_01.ipynb (0 строк — таблица пустая).
+        columns:
+          - name: user_1c_comment
+            description: "Комментарий"
+          - name: is_deleted
+            description: "ПометкаУдаления"
+          - name: exported_at
+            description: "ДатаВыгрузки = Текущая дата()"
+          - name: Sluzhebnyy
+            description: "Служебный"
+          - name: Podgotovlen
+            description: "Подготовлен"
+          - name: IdentifikatorPolzovatelyaIB
+            description: "ИдентификаторПользователяИБ"
+          - name: IdentifikatorPolzovatelyaServisa
+            description: "ИдентификаторПользователяСервиса"
+      - name: cl_old_bronze_ext_dim_04_01_product_item
+        description: |
+          Номенклатура из старого ClickHouse (CLHOUSE_CLOUD_OLD.bronze.ext_dim_04_01_product_item).
+          Загрузка: 1.4 Загрузка-cl-old-bronze-ext_dim_04_01_product_item-v6_2026_12_01.ipynb (200 818 строк).
+        columns:
+          - name: product_key
+            description: "Код"
+          - name: product_article
+            description: "Артикул"
+          - name: product_name
+            description: "Ссылка"
+          - name: product_brand_name
+            description: "Производитель"
+          - name: product_type
+            description: "ТипНоменклатуры"
+          - name: product_kind
+            description: "Параметр.ВидНоменклатуры"
+          - name: analysis_group
+            description: "Параметр.НоменклатурнаяГруппа"
+          - name: financial_accounting_group
+            description: "ГруппаФинансовогоУчета"
+          - name: rate_vat
+            description: "СтавкаНДССтавка"
+          - name: parent_group_name
+            description: "Родитель"
+          - name: parent_group_key
+            description: "РодительКод"
+          - name: is_deleted
+            description: "ПометкаУдаления"
+          - name: project_id
+            description: "Проект = ext_dim_04"
+          - name: db_name
+            description: "ИмяБазы = ka2_new"
+          - name: navigation_link
+            description: "НавигационнаяСсылка"
+          - name: product_uid
+            description: "СсылкаГуид"
+          - name: parent_group_uid
+            description: "РодительГуид"
+          - name: product_kind_duplicate
+            description: "ВидНоменклатуры"
+          - name: analysis_group_duplicate
+            description: "НоменклатурнаяГруппа"
+          - name: exported_at
+            description: "ДатаВыгрузки = Текущая дата()"
+          - name: EdinitsaIzmereniya
+            description: "ЕдиницаИзмерения"
+          - name: VariantOformleniyaProdazhi
+            description: "ВариантОформленияПродажи"
+          - name: VesEdinitsaIzmereniya
+            description: "ВесЕдиницаИзмерения"
+          - name: VesZnamenatel
+            description: "ВесЗнаменатель"
+          - name: VesIspolzovat
+            description: "ВесИспользовать"
+          - name: VesMozhnoUkazyvatVDokumentakh
+            description: "ВесМожноУказыватьВДокументах"
+          - name: VesCHislitel
+            description: "ВесЧислитель"
+          - name: VestiUchetPoGTD
+            description: "ВестиУчетПоГТД"
+          - name: AlkogolnayaProduktsiya
+            description: "АлкогольнаяПродукция"
+          - name: EdinitsaIzmereniyaSrokaGodnosti
+            description: "ЕдиницаИзмеренияСрокаГодности"
+          - name: EstTovaryDrugogoKachestva
+            description: "ЕстьТоварыДругогоКачества"
+          - name: ImportnayaAlkogolnayaProduktsiya
+            description: "ИмпортнаяАлкогольнаяПродукция"
+          - name: DlinaEdinitsaIzmereniya
+            description: "ДлинаЕдиницаИзмерения"
+          - name: DlinaZnamenatel
+            description: "ДлинаЗнаменатель"
+          - name: DlinaIspolzovat
+            description: "ДлинаИспользовать"
+          - name: DlinaMozhnoUkazyvatVDokumentakh
+            description: "ДлинаМожноУказыватьВДокументах"
+          - name: DlinaCHislitel
+            description: "ДлинаЧислитель"
+          - name: IspolzovanieKHarakteristik
+            description: "ИспользованиеХарактеристик"
+          - name: IspolzovatIndividualnyySHablonTSennika
+            description: "ИспользоватьИндивидуальныйШаблонЦенника"
+          - name: IspolzovatIndividualnyySHablonEtiketki
+            description: "ИспользоватьИндивидуальныйШаблонЭтикетки"
+          - name: IspolzovatUpakovki
+            description: "ИспользоватьУпаковки"
+          - name: Kachestvo
+            description: "Качество"
+          - name: KodDlyaPoiska
+            description: "КодДляПоиска"
+          - name: Marka
+            description: "Марка"
+          - name: NaborUpakovok
+            description: "НаборУпаковок"
+          - name: ObemDAL
+            description: "ОбъемДАЛ"
+          - name: Opisanie
+            description: "Описание"
+          - name: ProizvoditelImporterKontragent
+            description: "ПроизводительИмпортерКонтрагент"
+          - name: SrokGodnosti
+            description: "СрокГодности"
+          - name: FaylKartinki
+            description: "ФайлКартинки"
+          - name: FaylOpisaniyaDlyaSayta
+            description: "ФайлОписанияДляСайта"
+          - name: ObemEdinitsaIzmereniya
+            description: "ОбъемЕдиницаИзмерения"
+          - name: ObemZnamenatel
+            description: "ОбъемЗнаменатель"
+          - name: ObemIspolzovat
+            description: "ОбъемИспользовать"
+          - name: ObemMozhnoUkazyvatVDokumentakh
+            description: "ОбъемМожноУказыватьВДокументах"
+          - name: ObemCHislitel
+            description: "ОбъемЧислитель"
+          - name: PloshchadEdinitsaIzmereniya
+            description: "ПлощадьЕдиницаИзмерения"
+          - name: PloshchadZnamenatel
+            description: "ПлощадьЗнаменатель"
+          - name: PloshchadIspolzovat
+            description: "ПлощадьИспользовать"
+          - name: PloshchadMozhnoUkazyvatVDokumentakh
+            description: "ПлощадьМожноУказыватьВДокументах"
+          - name: PloshchadCHislitel
+            description: "ПлощадьЧислитель"
+          - name: TSenovayaGruppa
+            description: "ЦеноваяГруппа"
+          - name: SHablonTSennika
+            description: "ШаблонЦенника"
+          - name: EdinitsaDlyaOtchetov
+            description: "ЕдиницаДляОтчетов"
+          - name: KoeffitsientEdinitsyDlyaOtchetov
+            description: "КоэффициентЕдиницыДляОтчетов"
+          - name: SHablonEtiketki
+            description: "ШаблонЭтикетки"
+          - name: SezonnayaGruppa
+            description: "СезоннаяГруппа"
+          - name: Printsipal
+            description: "Принципал"
+          - name: Kontragent
+            description: "Контрагент"
+          - name: ReytingProdazh
+            description: "РейтингПродаж"
+          - name: GruppaAnaliticheskogoUcheta
+            description: "ГруппаАналитическогоУчета"
+          - name: KodTNVED
+            description: "КодТНВЭД"
+          - name: KodOKVED
+            description: "КодОКВЭД"
+          - name: KodOKP
+            description: "КодОКП"
+          - name: VladeletsSeriy
+            description: "ВладелецСерий"
+          - name: VladeletsKHarakteristik
+            description: "ВладелецХарактеристик"
+          - name: VladeletsTovarnykhKategoriy
+            description: "ВладелецТоварныхКатегорий"
+          - name: Krepost
+            description: "Крепость"
+          - name: OsobennostUcheta
+            description: "ОсобенностьУчета"
+          - name: ProduktsiyaMarkiruemayaDlyaGISM
+            description: "ПродукцияМаркируемаяДляГИСМ"
+          - name: KiZGISM
+            description: "КиЗГИСМ"
+          - name: KiZGISMVid
+            description: "КиЗГИСМВид"
+          - name: KiZGISMSposobVypuskaVOborot
+            description: "КиЗГИСМСпособВыпускаВОборот"
+          - name: KiZGISMGTIN
+            description: "КиЗГИСМGTIN"
+          - name: KiZGISMRazmer
+            description: "КиЗГИСМРазмер"
+          - name: PodkontrolnayaProduktsiyaVETIS
+            description: "ПодконтрольнаяПродукцияВЕТИС"
+          - name: AlkogolnayaProduktsiyaVoVskrytoyTare
+            description: "АлкогольнаяПродукцияВоВскрытойТаре"
+          - name: KodRazdel7DeklaratsiiNDS
+            description: "КодРаздел7ДекларацииНДС"
+          - name: KodOKPD2
+            description: "КодОКПД2"
+          - name: KodVidaNomenklaturnoyKlassifikatsii
+            description: "КодВидаНоменклатурнойКлассификации"
+          - name: NaimenovanieVidaNomenklaturnoyKlassifikatsii
+            description: "НаименованиеВидаНоменклатурнойКлассификации"
+          - name: EdinitsaIzmereniyaTNVED
+            description: "ЕдиницаИзмеренияТНВЭД"
+          - name: StranaProiskhozhdeniya
+            description: "СтранаПроисхождения"
+          - name: ProslezhivaemyyTovar
+            description: "ПрослеживаемыйТовар"
+          - name: PerenositRNPTMateriala
+            description: "ПереноситьРНПТМатериала"
+          - name: KodPoKVPD
+            description: "КодПоКВПД"
+          - name: KodOKVED2
+            description: "КодОКВЭД2"
+          - name: ProdaetsyaPoRazresheniyu
+            description: "ПродаетсяПоРазрешению"
+      - name: pg_temp_products
+        description: |
+          Временная таблица номенклатуры из PGSQL_CLOUD_TEMP.public.products.
+          Загрузка: 1.6 Загрузка-pg_temp-products-v6_2026_12_01.ipynb (201 183 строк).
+        columns:
+          - name: "ЗП_Касса_Основной"
+            description: "ЗП Касса Основной"
+          - name: "ЗП_Масло_Основной"
+            description: "ЗП Масло Основной"
+          - name: "ЗП_Аксессуары_Основной"
+            description: "ЗП Аксессуары Основной"
+      - name: cl_bronze_test_ext_rs_01_FiskalnyeOperatsii
+        description: |
+          Фискальные операции из 1С CLHOUSE_CLOUD.(bronze_test.ext_rs_01_FiskalnyeOperatsii).
+          Загрузка: 1.2 Загрузка-cl-bronze_test-ext_rs_01_FiskalnyeOperatsii-v7_2026_12_02.ipynb (313 154 строк).
+          Примечание: FiskalnyyPriznak загружается как bigint (без ведущих нулей).
+        columns:
+          - name: "DokumentOsnovanieTip"
+            description: "ДокументОснованиеТип"
+          - name: doc_number
+            description: "ДокументОснованиеНомер"
+      - name: ofd_checks
+        description: |
+          Отчёт по чекам ОФД (лист «Отчёт по чекам-чистый»).
+          В именах колонок сохранены коды полей ОФД.
+          Загрузка: 2.1 Загрузка-ОФД-ofd_checks-v9_2026_12_02.ipynb (25 188 строк).
+          Примечание: fpd_1077 загружается как bigint.
+        columns:
+          - name: source_name
+            description: "Source.Name"
+          - name: inn
+            description: "ИНН"
+          - name: kkt_reg_number_1037
+            description: "Регистрационный номер ККТ (1037)"
+          - name: internal_name
+            description: "Внутреннее наименование"
+          - name: settlement_address_1009
+            description: "Адрес расчетов (1009)"
+          - name: settlement_place_1187
+            description: "Место расчетов (1187)"
+          - name: shift_number_1038
+            description: "Номер смены (1038)"
+          - name: cashier_1021
+            description: "Кассир (1021)"
+          - name: cashier_inn_1203
+            description: "ИНН кассира (1203)"
+          - name: check_number_in_shift_1042
+            description: "Номер чека за смену (1042)"
+          - name: fd_number_1040
+            description: "Номер ФД (1040)"
+          - name: fpd_1077
+            description: "ФПД (1077)"
+          - name: datetime_1012
+            description: "Дата, время (1012)"
+          - name: doc_type_payment_sign_1054
+            description: "Тип документа. Признак расчета (1054)"
+          - name: cashless_payment_method_1236
+            description: "Признак способа оплаты безналичными (1236)"
+          - name: tax_system_1055
+            description: "Применяемая система налогообложения (1055)"
+          - name: corrected_calc_date_1178
+            description: "Дата совершения корректируемого расчета (1178)"
+          - name: sum_without_vat_1105
+            description: "Сумма расчета по чеку без НДС (1105)"
+          - name: vat_10_1103
+            description: "Сумма НДС чека по ставке 10% (1103)"
+          - name: vat_20_1102
+            description: "Сумма НДС чека по ставке 20% (1102)"
+          - name: vat_5
+            description: "Сумма НДС чека по ставке 5%"
+          - name: vat_5_105
+            description: "Сумма НДС чека по расч. ставке 5/105"
+          - name: vat_22
+            description: "Сумма НДС чека по ставке 22%"
+          - name: vat_22_122
+            description: "Сумма НДС чека по расч. ставке 22/122"
+          - name: total_sum_1020
+            description: "Сумма расчета, указанного в чеке (БСО) (1020)"
+          - name: cash_sum_1031
+            description: "Сумма по чеку (БСО) наличными (1031)"
+          - name: cashless_sum_1081
+            description: "Сумма по чеку (БСО) безналичными (1081)"
+          - name: prepayment_sum_1215
+            description: "Сумма по чеку (БСО) предоплатой (1215)"
+          - name: postpayment_sum_1216
+            description: "Сумма по чеку (БСО) постоплатой (в кредит) (1216)"
+          - name: prepayment_100
+            description: "Предоплата 100%"
+          - name: partial_prepayment
+            description: "Частичная предоплата"
+          - name: advance
+            description: "Аванс"
+          - name: full_payment
+            description: "Полный расчет"
+          - name: partial_payment_and_credit
+            description: "Частичный расчет и кредит"
+          - name: transfer_on_credit
+            description: "Передача в кредит"
+          - name: credit_payment
+            description: "Оплата кредита"
+          - name: buyer_contact_1008
+            description: "Телефон или электронный адрес покупателя (1008)"
+      - name: ofd_check_positions
+        description: |
+          Отчёт по чекам с позициями ОФД (лист «Отчет по чекам с позициями»).
+          Исходный файл: ОФД\1б. Отчет по чекам с позициями.
+          В именах колонок сохранены коды полей ФФД.
+          Загрузка: 2.2 Загрузка-ОФД-ofd_check_positions-v9_2026_12_03.ipynb (45 769 строк).
+          Примечание: fpd_1077 загружается как bigint.
+        columns:
+          - name: source_name
+            description: "Source.Name"
+          - name: kkt_reg_number_1037
+            description: "Регистрационный номер ККТ (1037)"
+          - name: fn_number_1041
+            description: "Номер ФН (1041)"
+          - name: check_number
+            description: "Номер чека"
+          - name: fpd_1077
+            description: "ФПД (1077)"
+          - name: document_link
+            description: "Ссылка на документ"
+          - name: outlet_name
+            description: "Наименование торговой точки"
+          - name: shift_number_1038
+            description: "Номер смены (1038)"
+          - name: cashier_1021
+            description: "Кассир (1021)"
+          - name: cashier_inn_1203
+            description: "ИНН кассира (1203)"
+          - name: datetime_1012
+            description: "Дата, время (1012)"
+          - name: doc_type_payment_sign_1054
+            description: "Тип документа. Признак расчета (1054)"
+          - name: correction_type_1173
+            description: "Тип коррекции (1173)"
+          - name: corrected_calc_date_1178
+            description: "Дата совершения корректируемого расчета (1178)"
+          - name: tax_authority_order_number_1179
+            description: "Номер предписания налогового органа (1179)"
+          - name: payment_method_sign_1214
+            description: "Признак способа расчета (1214)"
+          - name: cashless_payment_method_1236
+            description: "Признак способа оплаты безналичными (1236)"
+          - name: cash_sum_1031
+            description: "Сумма по чеку (БСО) наличными (1031)"
+          - name: cashless_sum_1081
+            description: "Сумма по чеку (БСО) безналичными (1081)"
+          - name: cashless_payment_sum_1082
+            description: "Сумма оплаты безналичными (1082)"
+          - name: internet_payment_sign_1125
+            description: "Признак расчета в «Интернет» (1125)"
+          - name: item_payment_sign_1212
+            description: "Признак предмета расчета (1212)"
+          - name: item_price_1079
+            description: "Цена за единицу предмета расчета с учетом скидок и наценок (1079)"
+          - name: item_quantity_1023
+            description: "Количество предмета расчета (1023)"
+          - name: item_cost_1043
+            description: "Стоимость предмета расчета с учетом скидок и наценок (1043)"
+          - name: sum_without_vat_1105
+            description: "Сумма расчета по чеку без НДС (1105)"
+          - name: sum_vat_0_1104
+            description: "Сумма расчета по чеку с НДС по ставке 0% (1104)"
+          - name: vat_10_1103
+            description: "Сумма НДС чека по ставке 10% (1103)"
+          - name: vat_18_1102
+            description: "Сумма НДС чека по ставке 18% (1102)"
+          - name: vat_20_1102
+            description: "Сумма НДС чека по ставке 20% (1102)"
+          - name: vat_10_110_1107
+            description: "Сумма НДС чека по расч. ставке 10/110 (1107)"
+          - name: vat_20_120_1106
+            description: "Сумма НДС чека по расч. ставке 20/120 (1106)"
+          - name: vat_5
+            description: "Сумма НДС чека по ставке 5%"
+          - name: vat_7
+            description: "Сумма НДС чека по ставке 7%"
+          - name: vat_5_105
+            description: "Сумма НДС чека по расч. ставке 5/105"
+          - name: vat_7_107
+            description: "Сумма НДС чека по расч. ставке 7/107"
+          - name: vat_22
+            description: "Сумма НДС чека по ставке 22%"
+          - name: vat_22_122
+            description: "Сумма НДС чека по расч. ставке 22/122"
+          - name: item_vat_without_vat_1200
+            description: "Сумма НДС за предмет расчета по ставке без НДС (1200)"
+          - name: item_vat_0_1200
+            description: "Сумма НДС за предмет расчета по ставке 0% (1200)"
+          - name: item_vat_10_1200
+            description: "Сумма НДС за предмет расчета по ставке 10% (1200)"
+          - name: item_vat_18_1200
+            description: "Сумма НДС за предмет расчета по ставке 18% (1200)"
+          - name: item_vat_20_1200
+            description: "Сумма НДС за предмет расчета по ставке 20% (1200)"
+          - name: item_vat_20_120_1200
+            description: "Сумма НДС за предмет расчета по ставке 20/120 (1200)"
+          - name: item_vat_10_110_1200
+            description: "Сумма НДС за предмет расчета по ставке 10/110 (1200)"
+          - name: item_vat_5
+            description: "Сумма НДС за предмет расчета по ставке 5%"
+          - name: item_vat_7
+            description: "Сумма НДС за предмет расчета по ставке 7%"
+          - name: item_vat_5_105
+            description: "Сумма НДС за предмет расчета по ставке 5/105"
+          - name: item_vat_7_107
+            description: "Сумма НДС за предмет расчета по ставке 7/107"
+          - name: item_vat_22
+            description: "Сумма НДС за предмет расчета по ставке 22%"
+          - name: item_vat_22_122
+            description: "Сумма НДС за предмет расчета по ставке 22/122"
+          - name: cashless_additional_info_1238
+            description: "Дополнительные сведения о безналичной оплате (1238)"
+          - name: cashless_payment_ids_1237
+            description: "Идентификаторы безналичной оплаты (1237)"
+          - name: agent_sign_1222
+            description: "Признак агента по предмету расчета (1222)"
+          - name: transfer_operator_phone_1075
+            description: "Телефон оператора перевода (1075)"
+          - name: bank_payment_agent_operation_1044
+            description: "Операция банковского платежного агента (1044)"
+          - name: payment_agent_phone_1073
+            description: "Телефон платежного агента (1073)"
+          - name: payment_acceptance_operator_phone_1074
+            description: "Телефон оператора по приему платежей (1074)"
+          - name: transfer_operator_name_1026
+            description: "Наименование оператора перевода (1026)"
+          - name: transfer_operator_address_1005
+            description: "Адрес оператора перевода (1005)"
+          - name: transfer_operator_inn_1016
+            description: "ИНН оператора перевода (1016)"
+          - name: supplier_data_1224
+            description: "Данные поставщика (1224)"
+          - name: supplier_phone_1171
+            description: "Телефон поставщика (1171)"
+          - name: supplier_inn_1226
+            description: "ИНН поставщика (1226)"
+          - name: additional_item_attribute_1191
+            description: "Дополнительный реквизит предмета расчета (1191)"
+          - name: buyer_contact_1008
+            description: "Телефон или электронный адрес покупателя (1008)"
+          - name: item_name_1030
+            description: "Наименование предмета расчета (1030)"
+      - name: matched_docs_raw
+        description: |
+          Результаты сопоставления документов ОФД и DWH (агрегация файлов из папки \\! Соответствие документов ОФД-DWH\\).
+          Загрузка: 3.1 Загрузка обновлений данных совпавших документов-v10_2026_12_03.ipynb (17 615 строк).
+          Примечание: fpd_1077 загружается как bigint.
+        columns:
+          - name: source_name
+            description: "Имя исходного файла (этап сопоставления)"
+          - name: kkt_reg_number_1037
+            description: "Регистрационный номер ККТ (1037)"
+          - name: fpd_1077
+            description: "ФПД (1077)"
+          - name: category_for_dwh
+            description: "КатегорияДляDWH"
+          - name: doc_number
+            description: "Номер документа продажи"
+          - name: full_match
+            description: "Полное совпадение (1 = да)"
+      - name: matched_nomenclature
+        description: |
+          Сопоставление наименований номенклатуры ОФД и DWH (агрегация файлов из папки \\! Соответствие наименований номенклатур ОФД-DWH\\).
+          Поддерживает два режима: по наименованию и по документу (ККТ+ФПД).
+          Загрузка: 3.2 Загрузка обновлений данных совпавших номенклатур-v11_2026_12_06.ipynb (102 строки).
+        columns:
+          - name: source_name
+            description: "Имя исходного файла Excel"
+          - name: product_key
+            description: "Код номенклатуры в DWH"
+          - name: article
+            description: "Артикул номенклатуры"
+          - name: name_dwh
+            description: "Наименование номенклатуры в DWH"
+          - name: name_ofd
+            description: "Наименование номенклатуры в ОФД"
+          - name: match_by_document
+            description: "true = сопоставлять только при совпадении ККТ + ФПД; false = сопоставлять по наименованию"
+          - name: kkt_reg_number_1037
+            description: "Регистрационный номер ККТ (для режима match_by_document)"
+          - name: fpd_1077
+            description: "ФПД (для режима match_by_document)"
+      - name: ref_vat_rates
+        description: |
+          Справочник ставок НДС, выгруженный из 1С (консоль запросов).
+          Используется для маппинга текстовой ставки / процента в UID при генерации XML документов (ЧекККМ и др.).
+          Источник: Excel НДС_UID-2026_12_15.xlsx (и последующие обновления).
+          Загрузка: notebook в raw.ref_vat_rates (if_exists='replace').
+        columns:
+          - name: vat_name
+            description: "Наименование ставки НДС (например: '22%', 'Без НДС', '20/120', '5%')"
+          - name: vat_percent
+            description: "Процент ставки (текст). Может быть NULL для 'Без НДС' и '0%'"
+          - name: vat_uid
+            description: "UID элемента справочника СтавкиНДС (CatalogRef.СтавкиНДС)"
+
+      - name: ref_sellers
+        description: |
+          Справочник пользователей/продавцов, выгруженный из 1С (консоль запросов).
+          Используется для маппинга наименования в UID учётной записи при генерации XML документов (ЧекККМ и др.).
+          Дополнительно содержит ФИО и UID физического лица.
+          Особенность: одно физическое лицо может иметь несколько учётных записей (разные UID, разные права).
+          Дедупликация выполняется на этапе stg по seller_account_name.
+          Источник: Excel Пользователи_UID-*.xlsx.
+          Загрузка: notebook в raw.ref_sellers (if_exists='replace').
+        columns:
+          - name: seller_account_name
+            description: "Наименование учётной записи пользователя (CatalogRef.Пользователи)"
+          - name: seller_account_uid
+            description: "UID учётной записи пользователя"
+          - name: seller_person_name
+            description: "ФИО физического лица (дополнительная информация)"
+          - name: seller_person_uid
+            description: "UID физического лица (дополнительная информация). Может быть нулевым GUID."
+
+      - name: ref_nomenclature
+        description: |
+          Справочник номенклатуры, выгруженный из 1С (консоль запросов).
+          Используется для маппинга кода номенклатуры (product_key / Code) в UID при генерации XML документов (ЧекККМ и др.).
+          Источник: Excel Номенклатура_UID-*.xlsx.
+          Загрузка: notebook в raw.ref_nomenclature (if_exists='replace').
+          Объём: ~204 173 строки.
+        columns:
+          - name: product_key
+            description: "Код номенклатуры (product_key / Code)"
+          - name: product_uid
+            description: "UID элемента справочника Номенклатура (CatalogRef.Номенклатура)"

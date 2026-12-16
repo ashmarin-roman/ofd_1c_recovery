@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: mart_sales_docs
+    description: |
+      Документы продаж из DWH с результатом сопоставления с ОФД.
+      Единая точка истины. Фильтр по полному совпадению (full_match) применяется в Excel/view.
+    columns:
+      - name: full_match
+        description: "Полное совпадение с ОФД (1 = да, 0 = нет)"
+  - name: mart_ofd_docs
+    description: |
+      Документы ОФД с результатом сопоставления с DWH.
+      Единая точка истины. Фильтр по полному совпадению (full_match) применяется в Excel/view.
+    columns:
+      - name: full_match
+        description: "Полное совпадение с DWH (1 = да, 0 = нет)"
+  - name: mart_sales_items
+    description: |
+      Позиции продаж из DWH с результатом сопоставления документа.
+      Полный набор полей. Для загрузки в 1С.
+    columns:
+      - name: product_uid
+        description: "Актуальный UID номенклатуры из 1С (stg_ref_nomenclature). Если не найден — NULL."
+      - name: product_uid_old_dwh
+        description: "Старый UID номенклатуры из DWH (до перезаполнения актуальными значениями из 1С)."
+
+  - name: mart_sales_items_agg
+    description: |
+      Позиции продаж, агрегированные по документу и номенклатуре.
+      Для сверки товаров без детализации по продавцу.
+  - name: mart_ofd_items
+    description: |
+      Позиции ОФД с результатом сопоставления документа.
+      Полный набор полей. Для загрузки в 1С.
+    columns:
+      - name: product_uid
+        description: "Актуальный UID номенклатуры из 1С (stg_ref_nomenclature). Если не найден — NULL."
+      - name: full_match
+        description: "Полное совпадение с DWH (1 = да, 0 = нет)"
+      - name: summ_sale
+        description: "Сумма по позиции. Эквивалент summ_sale из продаж (= item_cost_1043)."
+
+  - name: mart_ofd_items_agg
+    description: |
+      Позиции ОФД, агрегированные по чеку + номенклатуре (для сверки).
+      Коды полей сохранены в именах, чтобы избежать путаницы между 1020/1031/1043/1081.
+    columns:
+      - name: date
+        description: "Дата чека (из datetime_1012)"
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: fpd_1077
+        description: "Фискальный признак документа (1077)"
+      - name: item_name_1030
+        description: "Наименование позиции (1030)"
+      - name: full_match
+        description: "Результат сопоставления с DWH (0/1)"
+      - name: item_cost_1043
+        description: "Сумма по позиции (1043)"
+      - name: item_quantity_1023
+        description: "Количество (1023)"
+      - name: item_sum_1031
+        description: "Сумма (1031)"
+      - name: item_sum_1081
+        description: "Сумма (1081)"
+      - name: summ_sale
+        description: "Сумма по позиции. Эквивалент summ_sale из продаж (= item_cost_1043)."
+  - name: mart_matched_docs
+    description: |
+      Сопоставленные документы ОФД и DWH.
+      Полный набор полей из обеих систем по записям из raw.matched_docs (full_match = 1).
+      Единая точка для анализа и выгрузки.
+    columns:
+      - name: source_name
+        description: "Имя исходного файла сопоставления"
+      - name: kkt_reg_number_1037
+        description: "Регистрационный номер ККТ (1037)"
+      - name: fpd_1077
+        description: "ФПД (1077)"
+      - name: doc_number
+        description: "Номер документа продажи в DWH"
+      - name: category_for_dwh
+        description: "КатегорияДляDWH"
+      - name: full_match
+        description: "Полное совпадение (1 = да)"
