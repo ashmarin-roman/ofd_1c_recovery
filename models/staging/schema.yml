@@ -309,7 +309,7 @@ models:
   - name: stg_ref_sellers_clean
     description: |
       Промежуточный staging справочника пользователей/продавцов.
-      Источник: raw.ref_sellers + anti-join на seeds.tab_sellers_exclude по seller_uid.
+      Источник: raw.ref_sellers + anti-join на seeds.tab_sellers_exclude по seller_account_uid.
       Без дедупликации. Содержит все оставшиеся записи после применения исключений.
       Используется как источник для stg_ref_sellers и checks_sellers_name_duplicates.
     columns:
